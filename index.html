@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will you be my Valentine?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* To ensure the absolute positioned button stays within the main container */
+      main {
+        position: relative;
+        overflow: hidden;
+      }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-pink-100">
+    <main
+      id="main-container"
+      class="min-h-screen w-full flex flex-col justify-center items-center text-center p-4"
+    >
+      <!-- Initial Question Screen -->
+      <div id="question-screen">
+        <img
+          src="https://gifdb.com/images/high/cute-love-bear-roses-ou7zho5oosxnpo6k.gif"
+          alt="Bear with roses"
+          class="max-w-xs w-full mb-8 rounded-lg shadow-lg mx-auto"
+        />
+        <h1 class="text-3xl md:text-5xl font-bold text-gray-800 mb-8">
+          Will you be my Valentine?
+        </h1>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button
+            id="yes-button"
+            class="bg-green-500 hover:bg-green-600 text-white font-bold rounded-lg transition-all duration-300 ease-in-out shadow-lg text-base py-2 px-4"
+            style="transform-origin: center"
+          >
+            Yes
+          </button>
+
+          <button
+            id="no-button"
+            class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300 ease-in-out shadow-lg"
+          >
+            No
+          </button>
+        </div>
+      </div>
+
+      <!-- Success Screen (hidden by default) -->
+      <div id="success-screen" class="hidden">
+        <img
+          src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif"
+          alt="Bears kissing"
+          class="max-w-xs w-full rounded-lg shadow-lg"
+        />
+        <h1
+          class="text-3xl md:text-5xl font-bold text-pink-600 mt-4 animate-pulse"
+        >
+          Ok yay!!! See you on Feb 14th!
+        </h1>
+      </div>
+    </main>
+
+    <script>
+      const yesButton = document.getElementById("yes-button");
+      const noButton = document.getElementById("no-button");
+      const questionScreen = document.getElementById("question-screen");
+      const successScreen = document.getElementById("success-screen");
+      const mainContainer = document.getElementById("main-container");
+
+      let yesButtonScale = 1;
+      let noButtonTextIndex = 0;
+
+      const noButtonPhrases = [
+        "No",
+        "Are you sure?",
+        "Really sure?",
+        "Please reconsider!",
+        "Last chance!",
+        "Don't do this to me",
+        "My heart!",
+        "I'm gonna cry...",
+        "You're breaking my heart",
+      ];
+      
+      const yesButtonPhrases = [
+          "Yes", "Click me!", "Please?", "I know you want to", "Don't be shy!", 
+          "It's destiny!", "This one right here!", "Yes, yes, yes!", "You won't regret it!"
+      ];
+
+
+      noButton.addEventListener("mouseover", () => {
+        // Change button position
+        noButton.style.position = "absolute";
+        
+        const mainRect = mainContainer.getBoundingClientRect();
+        const noRect = noButton.getBoundingClientRect();
+
+        const newTop = Math.random() * (mainRect.height - noRect.height);
+        const newLeft = Math.random() * (mainRect.width - noRect.width);
+
+        noButton.style.top = `${newTop}px`;
+        noButton.style.left = `${newLeft}px`;
+        
+        // Increase size of "Yes" button
+        yesButtonScale += 0.2;
+        yesButton.style.transform = `scale(${yesButtonScale})`;
+        yesButton.style.padding = `${0.5 * yesButtonScale}rem ${1 * yesButtonScale}rem`;
+        yesButton.style.fontSize = `${1 * yesButtonScale}rem`;
+        
+        // Update "Yes" button text
+        const yesPhraseIndex = Math.min(Math.floor((yesButtonScale - 1) / 0.2), yesButtonPhrases.length - 1);
+        yesButton.textContent = yesButtonPhrases[yesPhraseIndex];
+
+        // Change "No" button text
+        noButtonTextIndex = (noButtonTextIndex + 1) % noButtonPhrases.length;
+        noButton.textContent = noButtonPhrases[noButtonTextIndex];
+      });
+
+      yesButton.addEventListener("click", () => {
+        questionScreen.classList.add("hidden");
+        successScreen.classList.remove("hidden");
+        // Ensure the success screen is also a flex container
+        successScreen.classList.add("flex", "flex-col", "items-center", "justify-center");
+      });
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
